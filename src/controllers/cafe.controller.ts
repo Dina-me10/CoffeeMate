@@ -2,8 +2,8 @@ import { Request, Response } from "express";
 import { T } from "../libs/types/common";
 import MemberService from "../models/member.service";
 
-const restaurantController: T = {};
-restaurantController.goHome = (req: Request, res: Response) => {
+const cafeController: T = {};
+cafeController.goHome = (req: Request, res: Response) => {
   try {
     res.send("Home Page");
   } catch (err) {
@@ -11,7 +11,7 @@ restaurantController.goHome = (req: Request, res: Response) => {
   }
 };
 
-restaurantController.getLogin = (req: Request, res: Response) => {
+cafeController.getLogin = (req: Request, res: Response) => {
   try {
     res.send("Login Page");
   } catch (err) {
@@ -19,7 +19,7 @@ restaurantController.getLogin = (req: Request, res: Response) => {
   }
 };
 
-restaurantController.getSignup = (req: Request, res: Response) => {
+cafeController.getSignup = (req: Request, res: Response) => {
   try {
     res.send("Signup Page");
   } catch (err) {
@@ -27,4 +27,4 @@ restaurantController.getSignup = (req: Request, res: Response) => {
   }
 };
 
-export default restaurantController;
+export default cafeController;
