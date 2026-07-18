@@ -5,6 +5,7 @@ import MemberService from "../models/member.service";
 const cafeController: T = {};
 cafeController.goHome = (req: Request, res: Response) => {
   try {
+    console.log('goHome');
     res.send("Home Page");
   } catch (err) {
     console.log("Error, goHome:", err);
@@ -13,6 +14,7 @@ cafeController.goHome = (req: Request, res: Response) => {
 
 cafeController.getLogin = (req: Request, res: Response) => {
   try {
+    console.log('getLogin');
     res.send("Login Page");
   } catch (err) {
     console.log("Error, getLogin:", err);
@@ -21,6 +23,9 @@ cafeController.getLogin = (req: Request, res: Response) => {
 
 cafeController.getSignup = (req: Request, res: Response) => {
   try {
+    //LOGIC 
+    //SERVICE MODEL 
+    console.log('getSignup');
     res.send("Signup Page");
   } catch (err) {
     console.log("Error, getSignup:", err);
