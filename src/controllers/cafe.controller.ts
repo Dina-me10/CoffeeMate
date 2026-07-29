@@ -32,4 +32,13 @@ cafeController.getSignup = (req: Request, res: Response) => {
   }
 };
 
+cafeController.processLogin = (req: Request, res: Response) => {
+  try {
+    console.log("processLogin");
+
+  } catch (err) {
+    console.log("Error, processLogin:", err);
+  }
+};
+
 export default cafeController;
