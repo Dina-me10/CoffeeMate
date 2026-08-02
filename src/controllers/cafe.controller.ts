@@ -57,6 +57,7 @@ cafeController.processSignup = async (req: Request, res: Response) => {
     res.send(result);
   } catch (err) {
     console.log("Error, processSignup:", err);
+    res.send(err);
   }
 };
 
