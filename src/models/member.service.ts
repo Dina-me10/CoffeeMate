@@ -30,23 +30,24 @@ class MemberService {
   }
   
 public async processLogin(input: LoginInput): Promise<Member> {
-  const member = await this.memberModel
-    .findOne(
-      { memberNick: input.memberNick },
-      { memberNick: 1, memberPassword: 1 }
-    )
-    .exec();
-  if (!member) throw new Errors(HttpCode.NOT_FOUND, Message.NO_MEMBER_NICK);
+    const member = await this.memberModel
+      .findOne(
+        { memberNick: input.memberNick },
+        { memberNick: 1, memberPassword: 1 }
+      )
+      .exec();
+    if (!member) throw new Errors(HttpCode.NOT_FOUND, Message.NO_MEMBER_NICK);
 
-  const isMatch = input.memberPassword === member.memberPassword;
-  console.log("isMatch:", isMatch);
-  if (!isMatch) {
-    throw new Errors(HttpCode.UNAUTHORIZED, Message.WRONG_PASSWORD);
+    const isMatch = await bcrypt.compare(
+      input.memberPassword,
+      member.memberPassword
+    );
+
+    if (!isMatch) {
+      throw new Errors(HttpCode.UNAUTHORIZED, Message.WRONG_PASSWORD);
+    }
+
+    return await this.memberModel.findById(member._id).exec();
   }
-
-  const result = await this.memberModel.findById(member._id).exec();
-  console.log("result:", result);
-  return result;
-}
 }
 export default MemberService;
