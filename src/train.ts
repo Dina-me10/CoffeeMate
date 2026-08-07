@@ -14,3 +14,8 @@
   GraphQL Api
   ...
 */
+
+/*
+traditional FD => SSR (admin)  Ejs
+Modern FD => SPA. (user)    react
+*/

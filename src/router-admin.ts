@@ -2,11 +2,11 @@ import express from "express";
 const routerAdmin = express.Router();
 import cafeController from "./controllers/cafe.controller";
 
-/**Restaurant **/
+/**CAFE **/
 
 routerAdmin.get("/", cafeController.goHome);
 routerAdmin.get("/login", cafeController.getLogin);
-routerAdmin.post(["/login/process"], cafeController.processLogin);
+routerAdmin.post("/login", cafeController.processLogin);
 
 routerAdmin
 .get("/signup", cafeController.getSignup)

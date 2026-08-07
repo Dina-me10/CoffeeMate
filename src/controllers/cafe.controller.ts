@@ -4,6 +4,8 @@ import MemberService from "../models/member.service";
 import { MemberType } from "../libs/enums/member.enum";
 import { LoginInput, MemberInput } from "../libs/types/member";
 
+ const memberService = new MemberService();
+
 const cafeController: T = {};
 cafeController.goHome = (req: Request, res: Response) => {
   try {
@@ -11,15 +13,6 @@ cafeController.goHome = (req: Request, res: Response) => {
     res.send("Home Page");
   } catch (err) {
     console.log("Error, goHome:", err);
-  }
-};
-
-cafeController.getLogin = (req: Request, res: Response) => {
-  try {
-    console.log('getLogin');
-    res.send("Login Page");
-  } catch (err) {
-    console.log("Error, getLogin:", err);
   }
 };
 
@@ -34,14 +27,40 @@ cafeController.getSignup = (req: Request, res: Response) => {
   }
 };
 
+
+cafeController.getLogin = (req: Request, res: Response) => {
+  try {
+    console.log('getLogin');
+    res.send("Login Page");
+  } catch (err) {
+    console.log("Error, getLogin:", err);
+  }
+};
+
+cafeController.processSignup = async (req: Request, res: Response) => {
+  try {
+    console.log("processSignup");
+
+
+    const newMember: MemberInput = req.body;
+    newMember.memberType = MemberType.CAFE;
+    const result = await memberService.processSignup(newMember);
+    //TODO sessions
+
+    res.send(result);
+  } catch (err) {
+    console.log("Error, processSignup:", err);
+    res.send(err);
+  }
+};
+
 cafeController.processLogin = async (req: Request, res: Response) => {
   try {
     console.log("processLogin");
-    console.log("body:", req.body);
+   
     const input: LoginInput = req.body;
-
-    const memberService = new MemberService();
     const result = await memberService.processLogin(input);
+    //TODO sessions
 
     res.send(result);
   } catch (err) {
@@ -50,22 +69,6 @@ cafeController.processLogin = async (req: Request, res: Response) => {
   }
 };  
 
-cafeController.processSignup = async (req: Request, res: Response) => {
-  try {
-    console.log("processSignup");
-    console.log("body:", req.body);
 
-    const newMember: MemberInput = req.body;
-    newMember.memberType = MemberType.CAFE;
-
-    const memberService = new MemberService();
-    const result = await memberService.processSignup(newMember);
-
-    res.send(result);
-  } catch (err) {
-    console.log("Error, processSignup:", err);
-    res.send(err);
-  }
-};
 
 export default cafeController;
