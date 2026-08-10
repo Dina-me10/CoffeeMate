@@ -3,7 +3,7 @@ import { T } from "../libs/types/common";
 import MemberService from "../models/member.service";
 import { MemberType } from "../libs/enums/member.enum";
 import { AdminRequest, LoginInput, MemberInput } from "../libs/types/member";
-import { Message } from "../libs/Errors";
+import Errors, { Message } from "../libs/Errors";
 
  const memberService = new MemberService();
 
@@ -14,6 +14,7 @@ cafeController.goHome = (req: Request, res: Response) => {
     res.render("home");
   } catch (err) {
     console.log("Error, goHome:", err);
+    res.redirect("/admin");
   }
 };
 
@@ -25,6 +26,7 @@ cafeController.getSignup = (req: Request, res: Response) => {
     res.render("signup");
   } catch (err) {
     console.log("Error, getSignup:", err);
+    res.redirect("/admin");
   }
 };
 
@@ -35,6 +37,7 @@ cafeController.getLogin = (req: Request, res: Response) => {
     res.render("login");
   } catch (err) {
     console.log("Error, getLogin:", err);
+    res.redirect("/admin");
   }
 };
 
@@ -48,7 +51,6 @@ cafeController.processSignup = async (
     const newMember: MemberInput = req.body;
     newMember.memberType = MemberType.CAFE;
     const result = await memberService.processSignup(newMember);
-    // TODO: SESSIONS AUTHENTICATION
 
     req.session.member = result;
     req.session.save(function () {
@@ -56,7 +58,11 @@ cafeController.processSignup = async (
     });
   } catch (err) {
     console.log("Error, processSignup:", err);
-    res.send(err);
+    const message =
+      err instanceof Errors ? err.message : Message.SOMETHING_WENT_WRONG;
+    res.send(
+      `<script> alert("${message}"); window.location.replace('admin/signup') </script>`
+    );
   }
 };
 
@@ -76,7 +82,23 @@ cafeController.processLogin = async (
     });
   } catch (err) {
     console.log("Error, processLogin:", err);
-    res.send(err);
+    const message =
+      err instanceof Errors ? err.message : Message.SOMETHING_WENT_WRONG;
+    res.send(
+      `<script> alert("${message}"); window.location.replace('/admin/login') </script>`
+    );
+  }
+};
+
+cafeController.logout = async (req: AdminRequest, res: Response) => {
+  try {
+    console.log("logout");
+    req.session.destroy(function () {
+      res.redirect("/admin");
+    });
+  } catch (err) {
+    console.log("Error, logout:", err);
+    res.redirect("/admin");
   }
 };
 
@@ -91,7 +113,7 @@ cafeController.checkAuthSession = async (
     else res.send(`<script> alert("${Message.NOT_AUTHENTICATED}") </script>`);
   } catch (err) {
     console.log("Error, checkAuthSession:", err);
-    res.send(err);
+    res.redirect("/admin");
   }
 };
 

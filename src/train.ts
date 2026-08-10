@@ -19,3 +19,8 @@
 traditional FD => SSR (admin)  Ejs
 Modern FD => SPA. (user)    react
 */
+
+/*
+request join
+destroy self session
+*/

@@ -14,6 +14,7 @@ routerAdmin
   .get("/signup", cafeController.getSignup)
   .post("/signup", cafeController.processSignup);
 
+  routerAdmin.get("/logout", cafeController.logout);
   routerAdmin.get("/check-me", cafeController.checkAuthSession);
 
 /** Product */
