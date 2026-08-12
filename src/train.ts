@@ -24,3 +24,11 @@ Modern FD => SPA. (user)    react
 request join
 destroy self session
 */
+
+/* 
+validation 
+frontend 
+pipe
+backend 
+database 
+*/
