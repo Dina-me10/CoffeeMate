@@ -18,11 +18,15 @@ routerAdmin
   routerAdmin.get("/logout", cafeController.logout);
   routerAdmin.get("/check-me", cafeController.checkAuthSession);
 
+
 /** Product */
-routerAdmin.get("/product/all", productController.getAllProducts);
+routerAdmin.get(
+  "/product/all",
+  cafeController.verifyCafe,
+  productController.getAllProducts
+);
 routerAdmin.post("/product/create", productController.createNewProduct);
 routerAdmin.post("/product/:id", productController.updateChosenProduct);
-
 /** User */
 
 export default routerAdmin;
