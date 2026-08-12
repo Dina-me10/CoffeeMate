@@ -2,22 +2,24 @@ import express from "express";
 const routerAdmin = express.Router();
 import cafeController from "./controllers/cafe.controller";
 import productController from "./controllers/product.controller";
+import makeUploader from "./libs/utils/uploader";
 
 /** CAFE */
-
 routerAdmin.get("/", cafeController.goHome);
-
 routerAdmin
   .get("/login", cafeController.getLogin)
   .post("/login", cafeController.processLogin);
 
 routerAdmin
   .get("/signup", cafeController.getSignup)
-  .post("/signup", cafeController.processSignup);
+  .post(
+    "/signup",
+    makeUploader("members").single("memberImage"),
+    cafeController.processSignup
+  );
 
-  routerAdmin.get("/logout", cafeController.logout);
-  routerAdmin.get("/check-me", cafeController.checkAuthSession);
-
+routerAdmin.get("/logout", cafeController.logout);
+routerAdmin.get("/check-me", cafeController.checkAuthSession);
 
 /** Product */
 routerAdmin.get(
@@ -25,8 +27,18 @@ routerAdmin.get(
   cafeController.verifyCafe,
   productController.getAllProducts
 );
-routerAdmin.post("/product/create", productController.createNewProduct);
-routerAdmin.post("/product/:id", productController.updateChosenProduct);
+routerAdmin.post(
+  "/product/create",
+  cafeController.verifyCafe,
+  makeUploader("products").array("productImages", 5),
+  productController.createNewProduct
+);
+routerAdmin.post(
+  "/product/:id",
+  cafeController.verifyCafe,
+  productController.updateChosenProduct
+);
+
 /** User */
 
 export default routerAdmin;
