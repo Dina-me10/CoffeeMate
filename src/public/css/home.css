@@ -1,0 +1,82 @@
+.home-hero {
+  position: relative;
+  z-index: 30;
+  width: 100%;
+  height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-hero-card {
+  padding: 55px 65px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.home-hero-card .brand {
+  font-family: "Poppins";
+  font-weight: 700;
+  font-size: 46px;
+  color: #8f2c24;
+}
+
+.home-hero-card p {
+  margin-top: 10px;
+  font-family: "Poppins";
+  font-weight: 400;
+  font-size: 16px;
+  color: #6b1f18;
+}
+
+.hero-buttons {
+  margin-top: 30px;
+  display: flex;
+  gap: 18px;
+}
+
+.hero-btn {
+  padding: 14px 34px;
+  border-radius: 8px;
+  font-family: "Poppins";
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.hero-btn-solid {
+  background: #8f2c24;
+  color: #ffffff;
+}
+
+.hero-btn-solid:hover {
+  background: #d64c42;
+  color: #ffffff;
+}
+
+.hero-btn-outline {
+  background: transparent;
+  border: 2px solid #8f2c24;
+  color: #8f2c24;
+}
+
+.hero-btn-outline:hover {
+  background: #8f2c24;
+  color: #ffffff;
+}
+
+@media (max-width: 600px) {
+  .home-hero-card {
+    padding: 40px 30px;
+  }
+  .home-hero-card .brand {
+    font-size: 34px;
+  }
+  .hero-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+}

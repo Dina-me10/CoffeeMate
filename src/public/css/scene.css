@@ -1,0 +1,184 @@
+.cm-scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.cm-scene-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.cm-scene-trees {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.cm-scene-girl {
+  position: absolute;
+  top: 62%;
+  left: 0;
+  scale: 0.55;
+  z-index: 10;
+  pointer-events: none;
+  animation: cmAnimateGirl 42s linear infinite;
+}
+
+@keyframes cmAnimateGirl {
+  0% {
+    transform: translateX(calc(100% + 100vw));
+  }
+  50% {
+    transform: translateX(calc(-100% - 100vw));
+  }
+  50.01% {
+    transform: translateX(calc(-100% - 100vw)) rotateY(180deg);
+  }
+  100% {
+    transform: translateX(calc(100% + 100vw)) rotateY(180deg);
+  }
+}
+
+.cm-leaves {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.cm-leaves .set {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.cm-leaves .set div {
+  position: absolute;
+  display: block;
+}
+
+.cm-leaves .set div:nth-child(1) {
+  left: 20%;
+  animation: cmLeafFall 20s linear infinite;
+}
+.cm-leaves .set div:nth-child(2) {
+  left: 50%;
+  animation: cmLeafFall 14s linear infinite;
+}
+.cm-leaves .set div:nth-child(3) {
+  left: 70%;
+  animation: cmLeafFall 12s linear infinite;
+}
+.cm-leaves .set div:nth-child(4) {
+  left: 5%;
+  animation: cmLeafFall 15s linear infinite;
+}
+.cm-leaves .set div:nth-child(5) {
+  left: 85%;
+  animation: cmLeafFall 18s linear infinite;
+}
+.cm-leaves .set div:nth-child(6) {
+  left: 90%;
+  animation: cmLeafFall 12s linear infinite;
+}
+.cm-leaves .set div:nth-child(7) {
+  left: 15%;
+  animation: cmLeafFall 14s linear infinite;
+}
+.cm-leaves .set div:nth-child(8) {
+  left: 60%;
+  animation: cmLeafFall 15s linear infinite;
+}
+
+@keyframes cmLeafFall {
+  0% {
+    opacity: 0;
+    top: -10%;
+    transform: translateX(20px) rotate(0deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  20% {
+    transform: translateX(-20px) rotate(45deg);
+  }
+  40% {
+    transform: translateX(-20px) rotate(90deg);
+  }
+  60% {
+    transform: translateX(20px) rotate(180deg);
+  }
+  80% {
+    transform: translateX(-20px) rotate(45deg);
+  }
+  100% {
+    top: 110%;
+    transform: translateX(20px) rotate(225deg);
+  }
+}
+
+/* Shared glass card style used on login / signup / home */
+.cm-glass-card {
+  position: relative;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  border-right: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 20px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+.cm-scene-nav {
+  position: relative;
+  z-index: 40;
+  width: 100%;
+  padding: 18px 0;
+  color: #ffffff;
+  font-size: 26px;
+  font-family: "Poppins", monospace;
+  text-align: center;
+  background: linear-gradient(to bottom, rgba(50, 20, 15, 0.35), transparent);
+}
+
+.cm-scene-nav a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.cm-scene-nav a:hover {
+  color: #ffd9c4;
+}
+
+.cm-scene-nav .nav {
+  list-style: none;
+  display: flex;
+  gap: 26px;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}

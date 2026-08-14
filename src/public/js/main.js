@@ -1,1 +1,1 @@
-console.log("frontend javascript is working");
+console.log("CoffeeMate - Main frontend script");

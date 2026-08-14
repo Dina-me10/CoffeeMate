@@ -1,0 +1,213 @@
+.signup-container {
+  position: relative;
+  z-index: 30;
+  width: 100%;
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 0;
+}
+
+.signup-container a {
+  text-decoration: none;
+  color: #8f2c24;
+}
+
+.signup-container .signup-frame {
+  position: relative;
+  width: 650px;
+  max-width: 92vw;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 45px 40px;
+  gap: 4px;
+}
+
+.signup-container .signup-top span {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 32px;
+  color: #8f2c24;
+  text-align: center;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.signup-container .signup-top p,
+.signup-container .signup-top div {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 26px;
+  color: #6b1f18;
+  text-align: center;
+}
+
+.signup-container .sign-input-frame {
+  position: relative;
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: row;
+}
+
+.signup-container .sign-input-frame .sign-up-frame {
+  position: relative;
+  margin-top: 15px;
+  width: 49%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.signup-container .sign-up-frame label {
+  margin-bottom: 6px;
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 500;
+  font-size: 14px;
+  color: #6b1f18;
+}
+
+.signup-container .sign-up-frame input {
+  position: relative;
+  padding: 15px 20px;
+  width: 100%;
+  height: 55px;
+  background: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1em;
+  color: #8f2c24;
+  outline: none;
+}
+
+.signup-container .sign-up-frame input::placeholder {
+  color: #b58077;
+}
+
+.signup-container .media-frame {
+  position: relative;
+  margin-top: 20px;
+  width: 100%;
+  height: 220px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.signup-container .media-frame .upload-img-frame {
+  position: relative;
+  width: 240px;
+  height: 90%;
+  display: flex;
+  border-radius: 15px;
+  object-fit: cover;
+}
+
+.signup-container .media-frame .upload-container {
+  position: relative;
+  margin-left: 25px;
+  width: 75%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.signup-container .media-text {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 500;
+  font-size: 15px;
+  color: #6b1f18;
+}
+
+.signup-container .file-box input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.signup-container .file-box label {
+  margin-bottom: 0px;
+  width: 138px;
+  height: 55px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #8f2c24;
+  border-radius: 0px 8px 8px 0px;
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.signup-container .file-box {
+  display: flex;
+  width: 100%;
+}
+
+.signup-container .file-box .upload-name {
+  position: relative;
+  padding: 0 15px;
+  flex: 1;
+  min-width: 0;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: none;
+  border-radius: 8px 0px 0px 8px;
+}
+
+.signup-container .file-box label {
+  flex-shrink: 0;
+}
+
+.signup-container .thumbnail-desc {
+  margin-top: 15px;
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 22px;
+  color: #6b1f18;
+}
+
+.signup-container .signup-btn {
+  position: relative;
+  margin-top: 20px;
+  width: 100%;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #8f2c24;
+  border-radius: 8px;
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-size: 1.2em;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  transition: 0.35s;
+}
+
+.signup-container .signup-btn:hover {
+  background: #d64c42;
+}

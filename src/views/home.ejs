@@ -1,17 +1,57 @@
 <%- include('includes/header') %>
+
+<link rel="stylesheet" type="text/css" href="/css/scene.css" />
+<link rel="stylesheet" type="text/css" href="/css/home.css" />
+
 <body>
-<div class="format1">TEST</div>
+  <%- include('includes/scene-bg') %>
 
+  <div class="cm-scene-nav">
+    <ul class="nav">
+      <li class="nav-item" style="cursor: pointer">
+        <a class="nav-link active" href="/admin">Home</a>
+      </li>
+      <% if(!member) { %>
+      <li class="nav-item" style="cursor: pointer">
+        <a class="nav-link" href="/admin/signup">Signup</a>
+      </li>
+      <li class="nav-item" style="cursor: pointer">
+        <a class="nav-link" href="/admin/login">Login</a>
+      </li>
+      <% } else { %>
+      <li class="nav-item" style="cursor: pointer">
+        <a class="nav-link" href="/admin/product/all">Menu</a>
+      </li>
+      <li class="nav-item" style="cursor: pointer">
+        <a class="nav-link" href="/admin/user/all">Users</a>
+      </li>
+      <li
+        class="nav-item"
+        style="cursor: pointer"
+        onclick="return confirm('Do you want to logout?')"
+      >
+        <a class="nav-link" href="/admin/logout">Logout</a>
+      </li>
+      <% } %>
+    </ul>
+  </div>
 
-
-<div class="card" style="width: 18rem;">
-<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5ASg5gxlMLNCOXyFjQsK4rDhyoD5dLGcyyRQXspzbFv6L1ji_PaXXXUF8&s=10" class="card-img-top" alt="...">
-<div class="card-body">
-<h5 class="card-title">Card title</h5>
-<p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-<a href="#" class="btn btn-primary">Go somewhere</a>
-</div>
-</div>
-
+  <div class="home-hero">
+    <div class="home-hero-card cm-glass-card">
+      <span class="brand">CoffeeMate</span>
+      <p>Freshly brewed, always ready</p>
+      <% if(!member) { %>
+      <div class="hero-buttons">
+        <a href="/admin/login" class="hero-btn hero-btn-solid">Login</a>
+        <a href="/admin/signup" class="hero-btn hero-btn-outline">Signup</a>
+      </div>
+      <% } else { %>
+      <div class="hero-buttons">
+        <a href="/admin/product/all" class="hero-btn hero-btn-solid">View Menu</a>
+      </div>
+      <% } %>
+    </div>
+  </div>
 </body>
+
 <%- include('includes/footer') %>
