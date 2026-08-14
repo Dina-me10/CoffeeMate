@@ -40,5 +40,6 @@ routerAdmin.post(
 );
 
 /** User */
+routerAdmin.get("/user/all", cafeController.verifyCafe, cafeController.getUsers);
 
 export default routerAdmin;
