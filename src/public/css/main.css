@@ -5,3 +5,31 @@ body {
   height: 100%;
   width: 100%;
 }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   CoffeeMate shared palette
+   Same family as the brand mark: warm cream backdrop, gold ink
+   lines, deep-brown text for contrast. Every other stylesheet
+   pulls its colors from these variables so the whole site stays
+   in one visual family.
+   ============================================================ */
+:root {
+  --cm-cream-a: #f3ecdd; /* lightest swirl band / page top */
+  --cm-cream-b: #e8d9bc; /* mid swirl band */
+  --cm-cream-c: #dac39c; /* deepest swirl band */
+  --cm-card: #fffaf2; /* solid card surfaces */
+
+  --cm-ink: #9c7a44; /* gold-brown, decorative lines/borders */
+  --cm-ink-strong: #7a5a2e; /* headings, buttons, links */
+  --cm-ink-deep: #4a3820; /* body copy, high contrast on cream */
+  --cm-ink-soft: #b79a66; /* muted / placeholder text */
+
+  --cm-white: #ffffff;
+  --cm-shadow: rgba(74, 56, 32, 0.18);
+}

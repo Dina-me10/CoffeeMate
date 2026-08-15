@@ -1,6 +1,7 @@
 <%- include('includes/header') %>
 
 <link rel="stylesheet" type="text/css" href="/css/scene.css" />
+<link rel="stylesheet" type="text/css" href="/css/cm-reveal.css" />
 <link rel="stylesheet" type="text/css" href="/css/home.css" />
 
 <body>
@@ -38,8 +39,68 @@
 
   <div class="home-hero">
     <div class="home-hero-card cm-glass-card">
-      <span class="brand">CoffeeMate</span>
-      <p>Freshly brewed, always ready</p>
+      <div id="cmReveal" class="cm-reveal">
+        <svg viewBox="0 0 400 400" id="cmSceneA" class="cm-reveal-scene">
+          <g class="cm-reveal-particles"></g>
+          <defs>
+            <clipPath id="cmClipGlassA">
+              <path d="M150 190 L250 190 L232 330 Q231 338 222 338 L178 338 Q169 338 168 330 Z"/>
+            </clipPath>
+          </defs>
+          <rect class="cm-reveal-liquid" clip-path="url(#cmClipGlassA)" x="150" y="150" width="100" height="188" fill="var(--reveal-milk)"/>
+          <path class="cm-reveal-line" d="M150 190 L250 190 L232 330 Q231 338 222 338 L178 338 Q169 338 168 330 Z" style="--dur:0.9s"/>
+          <path class="cm-reveal-line" d="M158 300 L242 300" style="--dur:0.4s; transition-delay:.9s"/>
+          <path class="cm-reveal-line" d="M120 60 L215 30 L232 55 L232 95 L205 145 L172 100 L172 68 Z" style="--dur:1s"/>
+          <path class="cm-reveal-line" d="M200 130 Q195 155 198 175" style="--dur:.5s; transition-delay:.9s"/>
+        </svg>
+
+        <svg viewBox="0 0 400 400" id="cmSceneB" class="cm-reveal-scene">
+          <g class="cm-reveal-particles"></g>
+          <defs>
+            <clipPath id="cmClipGlassB">
+              <path d="M155 195 L245 195 L228 328 Q227 336 218 336 L182 336 Q173 336 172 328 Z"/>
+            </clipPath>
+          </defs>
+          <rect class="cm-reveal-liquid" clip-path="url(#cmClipGlassB)" x="155" y="150" width="90" height="186" fill="var(--reveal-coffee)"/>
+          <path class="cm-reveal-line" d="M155 195 L245 195 L228 328 Q227 336 218 336 L182 336 Q173 336 172 328 Z" style="--dur:0.9s"/>
+          <path class="cm-reveal-line" d="M162 300 L238 300" style="--dur:.4s; transition-delay:.9s"/>
+          <path class="cm-reveal-line" d="M245 75 Q290 68 300 95 Q308 118 280 128 L260 122" style="--dur:.8s"/>
+          <path class="cm-reveal-line" d="M200 78 Q240 82 250 100 L262 122 L200 145 L175 105 Q178 82 200 78 Z" style="--dur:.9s"/>
+          <path class="cm-reveal-line" d="M205 165 Q200 190 205 210" style="--dur:.5s; transition-delay:1s"/>
+        </svg>
+
+        <svg viewBox="0 0 400 400" id="cmSceneC" class="cm-reveal-scene">
+          <g class="cm-reveal-particles"></g>
+          <defs>
+            <clipPath id="cmClipGlassC">
+              <path d="M178 205 L222 205 L206 260 Q206 275 200 280 Q194 275 194 260 Z"/>
+            </clipPath>
+          </defs>
+          <rect class="cm-reveal-liquid" clip-path="url(#cmClipGlassC)" x="178" y="180" width="44" height="100" fill="var(--reveal-wine)"/>
+          <path class="cm-reveal-line" d="M178 205 L222 205 L206 260 Q206 275 200 280 Q194 275 194 260 Z" style="--dur:.8s"/>
+          <path class="cm-reveal-line" d="M200 280 L200 330" style="--dur:.4s; transition-delay:.8s"/>
+          <path class="cm-reveal-line" d="M172 330 L228 330" style="--dur:.4s; transition-delay:1s"/>
+          <path class="cm-reveal-line" d="M110 90 L205 55 L222 82 L222 118 L182 138 L150 118 Z" style="--dur:1s"/>
+          <path class="cm-reveal-line" d="M182 138 Q188 165 194 195" style="--dur:.5s; transition-delay:.9s"/>
+        </svg>
+
+        <svg viewBox="0 0 400 400" id="cmLogoScene" class="cm-reveal-scene">
+          <path class="cm-reveal-line" d="M200 90 A80 80 0 0 1 280 170 L280 310 A80 80 0 0 1 120 310 L120 170 A80 80 0 0 1 200 90 Z" style="--dur:1.6s"/>
+          <path class="cm-reveal-line" d="M124 200 L276 200" style="--dur:.6s; transition-delay:1.4s"/>
+          <path class="cm-reveal-line" d="M130 175 Q150 130 200 118" style="--dur:.7s; transition-delay:.3s"/>
+          <path class="cm-reveal-line" d="M150 148 Q160 128 150 108 Q140 128 150 148 Z" style="--dur:.6s; transition-delay:.6s"/>
+          <path class="cm-reveal-line" d="M225 105 L235 125 M245 100 L252 122 M265 105 L268 128" style="--dur:.5s; transition-delay:.9s"/>
+          <circle class="cm-reveal-line" cx="255" cy="150" r="26" style="--dur:.7s; transition-delay:1s" fill="none"/>
+          <path class="cm-reveal-line" d="M160 250 Q158 280 158 300 Q158 330 200 330 Q242 330 242 300 L242 250 Z" style="--dur:1s; transition-delay:1.7s"/>
+          <path class="cm-reveal-line" d="M242 265 Q262 265 262 285 Q262 300 242 298" style="--dur:.6s; transition-delay:2.1s"/>
+          <path class="cm-reveal-line" d="M188 232 Q182 218 190 205 M200 232 Q196 214 205 200" style="--dur:.6s; transition-delay:1.5s"/>
+          <text class="cm-reveal-word" x="200" y="345" text-anchor="middle">
+            <tspan style="transition-delay:2.2s">Coffee</tspan><tspan dx="4" style="transition-delay:2.35s">Mate</tspan>
+          </text>
+        </svg>
+      </div>
+
+      <p>A warm coffee, a good mate</p>
       <% if(!member) { %>
       <div class="hero-buttons">
         <a href="/admin/login" class="hero-btn hero-btn-solid">Login</a>
@@ -53,5 +114,7 @@
     </div>
   </div>
 </body>
+
+<script src="/js/cm-reveal.js"></script>
 
 <%- include('includes/footer') %>

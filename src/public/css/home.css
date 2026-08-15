@@ -20,7 +20,13 @@
   font-family: "Poppins";
   font-weight: 700;
   font-size: 46px;
-  color: #8f2c24;
+  color: var(--cm-ink-strong);
+  display: inline-flex;
+  align-items: center;
+}
+
+.home-hero-card .cm-reveal {
+  margin-bottom: 6px;
 }
 
 .home-hero-card p {
@@ -28,7 +34,7 @@
   font-family: "Poppins";
   font-weight: 400;
   font-size: 16px;
-  color: #6b1f18;
+  color: var(--cm-ink-deep);
 }
 
 .hero-buttons {
@@ -48,24 +54,24 @@
 }
 
 .hero-btn-solid {
-  background: #8f2c24;
-  color: #ffffff;
+  background: var(--cm-ink-strong);
+  color: var(--cm-white);
 }
 
 .hero-btn-solid:hover {
-  background: #d64c42;
-  color: #ffffff;
+  background: var(--cm-ink);
+  color: var(--cm-white);
 }
 
 .hero-btn-outline {
   background: transparent;
-  border: 2px solid #8f2c24;
-  color: #8f2c24;
+  border: 2px solid var(--cm-ink-strong);
+  color: var(--cm-ink-strong);
 }
 
 .hero-btn-outline:hover {
-  background: #8f2c24;
-  color: #ffffff;
+  background: var(--cm-ink-strong);
+  color: var(--cm-white);
 }
 
 @media (max-width: 600px) {

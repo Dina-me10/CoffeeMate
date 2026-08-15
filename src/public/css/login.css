@@ -12,7 +12,7 @@
 
 .login-container a {
   text-decoration: none;
-  color: #8f2c24;
+  color: var(--cm-ink-strong);
 }
 
 .login-container .login-frame {
@@ -40,7 +40,7 @@
   font-weight: 700;
   font-size: 34px;
   line-height: 1.2;
-  color: #8f2c24;
+  color: var(--cm-ink-strong);
   text-align: center;
   margin-bottom: 6px;
 }
@@ -52,7 +52,7 @@
   font-weight: 400;
   font-size: 15px;
   line-height: 26px;
-  color: #6b1f18;
+  color: var(--cm-ink-deep);
   text-align: center;
 }
 
@@ -62,7 +62,7 @@
   font-weight: 400;
   font-size: 15px;
   line-height: 26px;
-  color: #6b1f18;
+  color: var(--cm-ink-deep);
   text-align: center;
 }
 
@@ -90,7 +90,7 @@
   font-weight: 500;
   font-size: 14px;
   line-height: 18px;
-  color: #6b1f18;
+  color: var(--cm-ink-deep);
 }
 
 .login-container .login-input-container input {
@@ -98,16 +98,16 @@
   padding: 15px 20px;
   width: 100%;
   height: 55px;
-  background: #ffffff;
+  background: var(--cm-card);
   border: none;
   border-radius: 8px;
   font-size: 1.05em;
-  color: #8f2c24;
+  color: var(--cm-ink-strong);
   outline: none;
 }
 
 .login-container .login-input-container input::placeholder {
-  color: #b58077;
+  color: var(--cm-ink-soft);
 }
 
 .login-container .login-frame .login-btn {
@@ -118,19 +118,19 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #8f2c24;
+  background: var(--cm-ink-strong);
   border-radius: 8px;
   font-family: "Poppins";
   font-style: normal;
   font-weight: 600;
   font-size: 1.25em;
   letter-spacing: -0.02em;
-  color: #ffffff;
+  color: var(--cm-white);
   border: none;
   cursor: pointer;
   transition: 0.35s;
 }
 
 .login-container .login-frame .login-btn:hover {
-  background: #d64c42;
+  background: var(--cm-ink);
 }

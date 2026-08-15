@@ -13,7 +13,7 @@
 
 .signup-container a {
   text-decoration: none;
-  color: #8f2c24;
+  color: var(--cm-ink-strong);
 }
 
 .signup-container .signup-frame {
@@ -32,7 +32,7 @@
   font-style: normal;
   font-weight: 700;
   font-size: 32px;
-  color: #8f2c24;
+  color: var(--cm-ink-strong);
   text-align: center;
   display: block;
   margin-bottom: 6px;
@@ -45,7 +45,7 @@
   font-weight: 400;
   font-size: 15px;
   line-height: 26px;
-  color: #6b1f18;
+  color: var(--cm-ink-deep);
   text-align: center;
 }
 
@@ -72,7 +72,7 @@
   font-style: normal;
   font-weight: 500;
   font-size: 14px;
-  color: #6b1f18;
+  color: var(--cm-ink-deep);
 }
 
 .signup-container .sign-up-frame input {
@@ -80,16 +80,16 @@
   padding: 15px 20px;
   width: 100%;
   height: 55px;
-  background: #ffffff;
+  background: var(--cm-card);
   border: none;
   border-radius: 8px;
   font-size: 1em;
-  color: #8f2c24;
+  color: var(--cm-ink-strong);
   outline: none;
 }
 
 .signup-container .sign-up-frame input::placeholder {
-  color: #b58077;
+  color: var(--cm-ink-soft);
 }
 
 .signup-container .media-frame {
@@ -106,7 +106,9 @@
   position: relative;
   width: 240px;
   height: 90%;
-  display: flex;
+  flex-shrink: 0;
+  display: block;
+  overflow: hidden;
   border-radius: 15px;
   object-fit: cover;
 }
@@ -114,7 +116,8 @@
 .signup-container .media-frame .upload-container {
   position: relative;
   margin-left: 25px;
-  width: 75%;
+  flex: 1 1 auto;
+  min-width: 0;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -125,7 +128,7 @@
   font-style: normal;
   font-weight: 500;
   font-size: 15px;
-  color: #6b1f18;
+  color: var(--cm-ink-deep);
 }
 
 .signup-container .file-box input[type="file"] {
@@ -146,13 +149,13 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #8f2c24;
+  background: var(--cm-ink-strong);
   border-radius: 0px 8px 8px 0px;
   font-family: "Poppins";
   font-style: normal;
   font-weight: 400;
   font-size: 14px;
-  color: #ffffff;
+  color: var(--cm-white);
   cursor: pointer;
 }
 
@@ -169,7 +172,7 @@
   height: 55px;
   display: flex;
   align-items: center;
-  background: #ffffff;
+  background: var(--cm-card);
   border: none;
   border-radius: 8px 0px 0px 8px;
 }
@@ -185,7 +188,7 @@
   font-weight: 400;
   font-size: 13px;
   line-height: 22px;
-  color: #6b1f18;
+  color: var(--cm-ink-deep);
 }
 
 .signup-container .signup-btn {
@@ -196,18 +199,39 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #8f2c24;
+  background: var(--cm-ink-strong);
   border-radius: 8px;
   font-family: "Poppins";
   font-style: normal;
   font-weight: 600;
   font-size: 1.2em;
-  color: #ffffff;
+  color: var(--cm-white);
   border: none;
   cursor: pointer;
   transition: 0.35s;
 }
 
 .signup-container .signup-btn:hover {
-  background: #d64c42;
+  background: var(--cm-ink);
+}
+
+@media (max-width: 560px) {
+  .signup-container .sign-input-frame {
+    flex-direction: column;
+  }
+  .signup-container .sign-input-frame .sign-up-frame {
+    width: 100%;
+  }
+  .signup-container .media-frame {
+    flex-direction: column;
+    height: auto;
+  }
+  .signup-container .media-frame .upload-img-frame {
+    width: 100%;
+    height: 180px;
+  }
+  .signup-container .media-frame .upload-container {
+    margin-left: 0;
+    margin-top: 16px;
+  }
 }
