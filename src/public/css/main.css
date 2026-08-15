@@ -32,4 +32,16 @@ body {
 
   --cm-white: #ffffff;
   --cm-shadow: rgba(74, 56, 32, 0.18);
+
+  /* --- added for products / users / home pages --- */
+  --cm-ink-strong-dark: #5f4522; /* accent hover / pressed state */
+  --cm-accent-soft: #f0e4cf; /* soft tint of ink-strong, for pill/badge backgrounds */
+
+  --cm-sage: #8fa285; /* secondary status accent (e.g. ACTIVE/PROCESS) */
+  --cm-sage-soft: #e4eae0;
+
+  --cm-clay: #c1705a; /* danger / delete accent */
+  --cm-clay-soft: #f1dad2;
+
+  --cm-shadow-sm: rgba(74, 56, 32, 0.1); /* lighter shadow for small cards/buttons */
 }

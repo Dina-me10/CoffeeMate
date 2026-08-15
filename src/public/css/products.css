@@ -1,394 +1,404 @@
-.products-container {
-  position: relative;
-  width: auto;
-  height: auto;
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background: linear-gradient(
-    -45deg,
-    var(--cm-cream-a),
-    var(--cm-cream-b),
-    var(--cm-cream-c),
-    var(--cm-cream-b)
-  );
+/* ============================================================
+   CoffeeMate — Products Page
+   Soft cafe aesthetic: warm cream, dusty rose accent,
+   rounded "ticket card" layout.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap');
+
+/* Colors come from the shared --cm-* palette in main.css.
+   This file only adds a couple of extra tokens main.css doesn't
+   have yet — see the snippet to add to main.css below. */
+
+* {
+  box-sizing: border-box;
 }
 
-.products-container a {
-  text-decoration: none;
+body {
+  background: var(--cm-cream-a);
+  font-family: 'Inter', sans-serif;
   color: var(--cm-ink-deep);
+  margin: 0;
 }
 
-.products-container .nav-item a {
-  color: var(--cm-ink-strong);
+.products-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
 }
 
-.products-container .nav-item a.disabled {
+/* ---------- Navigation ---------- */
+
+.navigation-menu {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.navigation-menu .nav {
+  background: var(--cm-card);
+  border-radius: 999px;
+  padding: 6px;
+  box-shadow: 0 2px 8px var(--cm-shadow-sm);
+  gap: 4px;
+}
+
+.navigation-menu .nav-link {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--cm-ink-soft);
+  padding: 10px 22px;
+  border-radius: 999px;
+  transition: all 0.2s ease;
+}
+
+.navigation-menu .nav-link:hover {
+  color: var(--cm-ink-deep);
+  background: var(--cm-cream-b);
+}
+
+.navigation-menu .nav-link.active {
+  background: transparent;
   color: var(--cm-ink-soft);
 }
 
-.products-container .navigation-menu {
-  position: absolute;
-  z-index: 10000;
-  top: 1%;
-  color: var(--cm-ink-strong);
-  font-size: 40px;
-  font-family: monospace;
-}
+/* ---------- Frame / Board ---------- */
 
-.products-container .restaurant-menu-frame {
-  position: relative;
-  padding-bottom: 80px;
-  width: 100%;
-  height: auto;
-
+.restaurant-menu-frame {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  gap: 32px;
 }
 
-.products-container .restaurant-menu-frame .board {
-  position: relative;
-  margin-top: 100px;
-  width: 1320px;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.products-container .board .dishes-table {
-  position: relative;
-  width: 100%;
-  height: auto;
-  margin-top: 30px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.products-container .board .dish-container {
-  position: relative;
-  margin-top: 20px;
-  width: 100%;
-  height: auto;
-
-  /* TODO: UNCOMMENT */
-  /*display: none;*/
-  flex-direction: column;
-  align-items: center;
-}
-
-.products-container .new-dish-txt {
-  font-family: "Source Serif Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 30px;
-  line-height: 25px;
-  color: var(--cm-ink-strong);
-}
-
-.products-container .long-input {
-  position: relative;
-  margin-top: 25px;
-  width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-}
-
-.products-container .long-input label {
-  font-family: "Source Serif Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 25px;
-  color: var(--cm-ink-deep);
-}
-
-.products-container .long-input input {
-  position: relative;
-  margin-top: 10px;
-  padding-left: 20px;
-  width: 100%;
-  height: 54px;
-  border: none;
+.board {
   background: var(--cm-card);
-  box-shadow: 0px 4px 4px rgba(74, 56, 32, 0.15);
-  border-radius: 5px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-  color: var(--cm-ink-deep);
+  border-radius: 24px;
+  box-shadow: 0 8px 24px var(--cm-shadow);
+  padding: 36px;
 }
 
-.products-container .long-input textarea {
-  position: relative;
-  margin-top: 10px;
-  padding: 20px;
-  width: 100%;
-  height: 200px;
-  border: none;
-  background: var(--cm-card);
-  box-shadow: 0px 4px 4px rgba(74, 56, 32, 0.15);
-  border-radius: 5px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-  color: var(--cm-ink-deep);
-}
-
-.products-container .half-input select {
-  position: relative;
-  margin-top: 10px;
-  padding: 0px 20px;
-  width: 100%;
-  height: 55px;
-  display: flex;
-  border: none;
-  background: var(--cm-card);
-  box-shadow: 0px 4px 4px rgba(74, 56, 32, 0.15);
-  border-radius: 5px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-  color: var(--cm-ink-deep);
-}
-
-.products-container select:focus {
-  min-width: 100%;
-  width: auto;
-}
-
-.products-container .long-input select {
-  position: relative;
-  margin-top: 10px;
-  padding: 0px 20px;
-  width: 100%;
-  height: 55px;
-  display: flex;
-  border: none;
-  background: var(--cm-card);
-  box-shadow: 0px 4px 4px rgba(74, 56, 32, 0.15);
-  border-radius: 5px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-  color: var(--cm-ink-deep);
-}
-
-.products-container .dish-container .half-input-frame {
-  position: relative;
-  margin-top: 25px;
-  width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-}
-
-.products-container .half-input-frame .half-input {
-  position: relative;
-  width: 49%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-}
-
-.products-container .half-input label {
-  font-family: "Source Serif Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 25px;
-  color: var(--cm-ink-deep);
-}
-
-.products-container .half-input input {
-  position: relative;
-  margin-top: 10px;
-  padding-left: 20px;
-  width: 100%;
-  height: 54px;
-  border: none;
-  background: var(--cm-card);
-  box-shadow: 0px 4px 4px rgba(74, 56, 32, 0.15);
-  border-radius: 5px;
-}
-
-.products-container .media-frame {
-  position: relative;
-  margin-top: 10px;
-  width: 100%;
-  height: 250px;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-}
-
-.products-container .media-frame .upload-img-box {
-  position: relative;
-  width: 19%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 10px;
-  cursor: pointer;
-  background: var(--cm-card);
-}
-
-.products-container .upload-img-box img {
-  position: relative;
-  width: 100%;
-  height: 100%;
+.dishes-table .new-dish-txt {
   display: block;
-  border-radius: 10px;
-}
-
-.products-container .img-frame {
-  position: relative;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-.products-container .img-frame label {
-  margin-top: 30px;
-  font-family: "Source Serif Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 25px;
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 26px;
+  letter-spacing: 0.02em;
   color: var(--cm-ink-deep);
+  position: relative;
+  padding-bottom: 18px;
 }
 
-.products-container #file {
-  opacity: 0;
-  border: none;
-  border-radius: 10px;
-  background: grey;
+.dishes-table .new-dish-txt::after {
+  content: '';
   position: absolute;
-  left: 0px;
+  left: 0;
+  bottom: 0;
+  width: 48px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--cm-ink-strong);
+}
+
+/* ---------- Table (the "menu ticket") ---------- */
+
+.table.table-bordered.table-hover {
   width: 100%;
-  top: 0px;
-  height: 100%;
-  cursor: pointer;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 8px;
+  border: none;
 }
 
-.products-container .operation-buttons {
-  margin-top: 20px;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
+.thead-light th {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cm-ink-soft);
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--cm-cream-c) !important;
+  padding: 0 14px 14px;
+  text-align: left;
 }
 
-.products-container .operation-buttons #create-btn {
-  background: var(--cm-ink-strong);
-  border-color: var(--cm-ink-strong);
+tbody[style*="background"] {
+  background: var(--cm-card) !important;
 }
 
-.products-container .operation-buttons #create-btn:hover {
-  background: var(--cm-ink);
-  border-color: var(--cm-ink);
+tbody tr,
+tbody {
+  transition: background 0.15s ease;
 }
 
-.products-container #process-btn {
-  background: var(--cm-ink-strong);
-  border-color: var(--cm-ink-strong);
+.table-hover tbody:hover td {
+  background: var(--cm-cream-b);
 }
 
-.products-container #process-btn:hover {
-  background: var(--cm-ink);
-  border-color: var(--cm-ink);
-}
-
-.products-container .spec-select {
-  position: relative;
-  padding: 0px 7px;
-  height: 27px;
-  background: var(--cm-white);
-  border: 1px solid var(--cm-cream-c);
-  border-radius: 8px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
+tbody td {
+  border: none !important;
+  border-bottom: 1px solid var(--cm-cream-c) !important;
+  padding: 16px 14px;
+  font-size: 14px;
   color: var(--cm-ink-deep);
-}
-
-.products-container table td,
-table th {
-  text-align: center;
   vertical-align: middle;
 }
 
-.products-container .switch {
-  position: relative;
-  display: inline-block;
-  width: 50px;
-  height: 20px;
+/* first column ("T/r") as a soft numbered badge */
+tbody td:first-child {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--cm-ink-soft);
+  width: 1%;
 }
 
-.products-container .switch input {
-  opacity: 0;
-  width: 0;
-  height: 0;
+tbody td:nth-child(2) {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 15px;
 }
 
-.products-container .slider {
-  position: absolute;
+tbody td:nth-child(5),
+tbody td:nth-child(6) {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--cm-ink-soft);
+}
+
+/* ---------- Status select (pill dropdown) ---------- */
+
+.spec-select.new-product-status {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--cm-ink-strong-dark);
+  background: var(--cm-accent-soft);
+  border: none;
+  border-radius: 999px;
+  padding: 7px 30px 7px 14px;
+  appearance: none;
+  -webkit-appearance: none;
   cursor: pointer;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: #ccc;
-  -webkit-transition: 0.4s;
-  transition: 0.4s;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23b06f61' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  transition: background 0.2s ease;
 }
 
-.products-container .slider:before {
-  position: absolute;
-  content: "";
-  height: 14px;
-  width: 14px;
-  left: 6px;
-  bottom: 3.5px;
-  background-color: white;
-  -webkit-transition: 0.4s;
-  transition: 0.4s;
-}
-
-.products-container input:checked + .slider {
+.spec-select.new-product-status:hover {
   background-color: var(--cm-ink-strong);
+  color: var(--cm-card);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='white' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
-.products-container input:focus + .slider {
-  box-shadow: 0 0 1px var(--cm-ink-strong);
+.spec-select.new-product-status:focus {
+  outline: 2px solid var(--cm-ink-strong);
+  outline-offset: 2px;
 }
 
-.products-container input:checked + .slider:before {
-  -webkit-transform: translateX(26px);
-  -ms-transform: translateX(26px);
-  transform: translateX(26px);
+/* ---------- Buttons ---------- */
+
+.long-input {
+  display: flex;
 }
 
-.products-container .slider.round {
-  border-radius: 34px;
+.btn {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 999px;
+  padding: 11px 26px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 
-.products-container .slider.round:before {
-  border-radius: 50%;
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--cm-ink-strong);
+  color: var(--cm-card);
+  box-shadow: 0 2px 8px var(--cm-shadow-sm);
+}
+
+.btn-primary:hover {
+  background: var(--cm-ink-strong-dark);
+}
+
+.btn-danger {
+  background: var(--cm-card);
+  color: var(--cm-clay);
+  border: 1.5px solid var(--cm-clay-soft);
+}
+
+.btn-danger:hover {
+  background: var(--cm-clay-soft);
+}
+
+/* ---------- New product form (recipe card) ---------- */
+
+.dish-container {
+  background: var(--cm-card);
+  border-radius: 24px;
+  box-shadow: 0 8px 24px var(--cm-shadow);
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.login-input-frame,
+.half-input-frame {
+  display: flex;
+  gap: 20px;
+}
+
+.half-input-frame {
+  flex-wrap: wrap;
+}
+
+.long-input,
+.half-input {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.half-input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.login-input-frame .long-input {
+  width: 100%;
+}
+
+label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cm-ink-soft);
+}
+
+input[type='text'],
+input[type='number'],
+select,
+textarea {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: var(--cm-ink-deep);
+  background: var(--cm-cream-a);
+  border: 1.5px solid var(--cm-cream-c);
+  border-radius: 14px;
+  padding: 12px 16px;
+  width: 100%;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+input[type='text']:focus,
+input[type='number']:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--cm-ink-strong);
+  background: var(--cm-card);
+}
+
+textarea.product-desc {
+  min-height: 100px;
+  resize: vertical;
+}
+
+select.product-collection,
+select.product-size,
+select.product-volume {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238b6f63' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+
+/* ---------- Image upload grid ---------- */
+
+.img-frame {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.media-frame {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.upload-img-box {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 16px;
+  border: 1.5px dashed var(--cm-ink-soft);
+  background: var(--cm-cream-a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.upload-img-box:hover {
+  border-color: var(--cm-ink-strong);
+  background: var(--cm-accent-soft);
+}
+
+.upload-img-box img {
+  width: 28px;
+  height: 28px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.upload-img-box input[type='file'] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  padding: 0;
+  border: none;
+}
+
+/* ---------- Footer buttons ---------- */
+
+.operation-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 768px) {
+  .board,
+  .dish-container {
+    padding: 22px;
+    border-radius: 18px;
+  }
+
+  .half-input-frame,
+  .login-input-frame {
+    flex-direction: column;
+  }
+
+  .table.table-bordered.table-hover {
+    display: block;
+    overflow-x: auto;
+  }
 }

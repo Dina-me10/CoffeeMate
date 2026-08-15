@@ -1,3 +1,10 @@
+/* ============================================================
+   CoffeeMate — Home Hero
+   Same soft-cafe design system as products.css / users.css.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap');
+
 .home-hero {
   position: relative;
   z-index: 30;
@@ -14,12 +21,16 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
+  background: var(--cm-card);
+  border-radius: 28px;
+  box-shadow: 0 8px 24px var(--cm-shadow);
 }
 
 .home-hero-card .brand {
-  font-family: "Poppins";
-  font-weight: 700;
-  font-size: 46px;
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 42px;
+  letter-spacing: 0.01em;
   color: var(--cm-ink-strong);
   display: inline-flex;
   align-items: center;
@@ -31,47 +42,48 @@
 
 .home-hero-card p {
   margin-top: 10px;
-  font-family: "Poppins";
+  font-family: 'Inter', sans-serif;
   font-weight: 400;
-  font-size: 16px;
-  color: var(--cm-ink-deep);
+  font-size: 15px;
+  color: var(--cm-ink-soft);
 }
 
 .hero-buttons {
   margin-top: 30px;
   display: flex;
-  gap: 18px;
+  gap: 14px;
 }
 
 .hero-btn {
-  padding: 14px 34px;
-  border-radius: 8px;
-  font-family: "Poppins";
+  padding: 13px 32px;
+  border-radius: 999px;
+  font-family: 'Inter', sans-serif;
   font-weight: 600;
-  font-size: 16px;
+  font-size: 14px;
   text-decoration: none;
-  transition: 0.3s;
+  transition: all 0.2s ease;
 }
 
 .hero-btn-solid {
   background: var(--cm-ink-strong);
-  color: var(--cm-white);
+  color: var(--cm-card);
+  box-shadow: 0 2px 8px var(--cm-shadow-sm);
 }
 
 .hero-btn-solid:hover {
-  background: var(--cm-ink);
-  color: var(--cm-white);
+  background: var(--cm-ink-strong-dark);
+  color: var(--cm-card);
 }
 
 .hero-btn-outline {
   background: transparent;
-  border: 2px solid var(--cm-ink-strong);
+  border: 1.5px solid var(--cm-cream-c);
   color: var(--cm-ink-strong);
 }
 
 .hero-btn-outline:hover {
-  background: var(--cm-ink-strong);
-  color: var(--cm-white);
+  background: var(--cm-cream-c);
+  color: var(--cm-ink-strong);
 }
 
 @media (max-width: 600px) {
@@ -79,7 +91,7 @@
     padding: 40px 30px;
   }
   .home-hero-card .brand {
-    font-size: 34px;
+    font-size: 30px;
   }
   .hero-buttons {
     flex-direction: column;
