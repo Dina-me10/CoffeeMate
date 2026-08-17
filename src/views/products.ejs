@@ -44,30 +44,28 @@
               </tr>
             </thead>
             <!--  LOOP PRODUCTS: START  -->
-          
-      <% products.map(function(value, key) { %>
-<tbody style="background: white">
-    <td><%= key + 1 %></td>
-    <td><%= value.productName %></td>
-    <td><%= value.productCollection %></td>
-    <td>
-    <%= value.productCollection === 'OTHER' ? value.productVolume : value.productSize %>
-</td>
-    <td><%= value.productPrice %></td>
-    <td><%= value.productLeftCount %></td>
-    <td>
-        <select
-            class="spec-select new-product-status"
-            id="<%= value._id %>"
-        >
-            <option value="PAUSE" <%= value.productStatus === 'PAUSE' ? 'selected': '' %>>PAUSE</option>
-            <option value="PROCESS" <%= value.productStatus === 'PROCESS' ? 'selected': '' %>>PROCESS</option>
-            <option value="DELETE" <%= value.productStatus === 'DELETE' ? 'selected': '' %>>DELETE</option>
-        </select>
-    </td>
-</tbody>
-<% }) %>
-
+            <% products.map(function(value, key) { %>
+            <tbody style="background: white">
+              <td><%= key + 1 %></td>
+              <td><%= value.productName %></td>
+              <td><%= value.productCollection %></td>
+              <td>
+                <%= value.productCollection === 'OTHER' ? value.productVolume : value.productSize %>
+              </td>
+              <td><%= value.productPrice %></td>
+              <td><%= value.productLeftCount %></td>
+              <td>
+                <select
+                  class="spec-select new-product-status"
+                  id="<%= value._id %>"
+                >
+                  <option value="PAUSE" <%= value.productStatus === 'PAUSE' ? 'selected': '' %>>PAUSE</option>
+                  <option value="PROCESS" <%= value.productStatus === 'PROCESS' ? 'selected': '' %>>PROCESS</option>
+                  <option value="DELETE" <%= value.productStatus === 'DELETE' ? 'selected': '' %>>DELETE</option>
+                </select>
+              </td>
+            </tbody>
+            <% }) %>
             <!--  LOOP PRODUCTS: END  -->
           </table>
           <div
@@ -81,7 +79,7 @@
         </div>
 
         <form
-        onsubmit="return validateForm()"
+          onsubmit="return validateForm()"
           action="/admin/product/create"
           method="POST"
           class="dish-container"
@@ -131,17 +129,17 @@
             <div class="half-input">
               <label>Product Type</label>
               <select class="product-collection" name="productCollection">
-  <option value="COFFEE" selected>Coffee</option>
-  <option value="TEA">Tea</option>
-  <option value="BREAKFAST">Breakfast</option>
-  <option value="DESSERT">Dessert</option>
-  <option value="SNACK">Snack</option>
-  <option value="OTHER">Other</option>
-</select>
+                <option value="COFFEE" selected>Coffee</option>
+                <option value="TEA">Tea</option>
+                <option value="BREAKFAST">Breakfast</option>
+                <option value="DESSERT">Dessert</option>
+                <option value="SNACK">Snack</option>
+                <option value="OTHER">Other</option>
+              </select>
             </div>
 
             <div class="half-input" id="product-collection">
-              <label> Size</label>
+              <label>Size</label>
               <select class="product-size" name="productSize">
                 <option value="SMALL">Small</option>
                 <option value="NORMAL" selected>Normal</option>
@@ -150,16 +148,16 @@
               </select>
             </div>
 
-           <div class="half-input" id="product-volume" style="display: none">
-  <label>Drink Volume</label>
-  <select class="product-volume" name="productVolume">
-    <option value="0.5">0.5 L</option>
-    <option value="1" selected>1 L</option>
-    <option value="1.2">1.2 L</option>
-    <option value="1.5">1.5 L</option>
-    <option value="2">2 L</option>
-  </select>
-</div>
+            <div class="half-input" id="product-volume" style="display: none">
+              <label>Drink Volume</label>
+              <select class="product-volume" name="productVolume">
+                <option value="0.5">0.5 L</option>
+                <option value="1" selected>1 L</option>
+                <option value="1.2">1.2 L</option>
+                <option value="1.5">1.5 L</option>
+                <option value="2">2 L</option>
+              </select>
+            </div>
           </div>
           <div class="long-input">
             <label>Product Description</label>
@@ -225,7 +223,7 @@
           </div>
 
           <div class="operation-buttons">
-       <button type="button" class="btn btn-danger" id="cancel-btn">Cancel</button>
+            <button type="button" class="btn btn-danger" id="cancel-btn">Cancel</button>
             <button type="submit" class="btn btn-primary" id="create-btn">
               Create
             </button>
@@ -237,5 +235,3 @@
 
   <script type="text/javascript" src="/js/products.js"></script>
 </body>
-
-<%- include('includes/footer') %>

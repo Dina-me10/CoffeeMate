@@ -5,13 +5,13 @@ import { MemberType } from "../libs/enums/member.enum";
 import { AdminRequest, LoginInput, MemberInput } from "../libs/types/member";
 import Errors, { HttpCode, Message } from "../libs/Errors";
 
-
- const memberService = new MemberService();
+const memberService = new MemberService();
 
 const cafeController: T = {};
+
 cafeController.goHome = (req: Request, res: Response) => {
   try {
-    console.log('goHome');
+    console.log("goHome");
     res.render("home");
   } catch (err) {
     console.log("Error, goHome:", err);
@@ -21,9 +21,9 @@ cafeController.goHome = (req: Request, res: Response) => {
 
 cafeController.getSignup = (req: Request, res: Response) => {
   try {
-    //LOGIC 
-    //SERVICE MODEL 
-    console.log('getSignup');
+    // LOGIC
+    // SERVICE MODEL
+    console.log("getSignup");
     res.render("signup");
   } catch (err) {
     console.log("Error, getSignup:", err);
@@ -31,10 +31,9 @@ cafeController.getSignup = (req: Request, res: Response) => {
   }
 };
 
-
 cafeController.getLogin = (req: Request, res: Response) => {
   try {
-    console.log('getLogin');
+    console.log("getLogin");
     res.render("login");
   } catch (err) {
     console.log("Error, getLogin:", err);
@@ -42,18 +41,14 @@ cafeController.getLogin = (req: Request, res: Response) => {
   }
 };
 
-cafeController.processSignup = async (
-  req: AdminRequest,
-  res: Response
-) => {
+cafeController.processSignup = async (req: AdminRequest, res: Response) => {
   try {
     console.log("processSignup");
     console.log("req.body:", req.body);
 
-
     const file = req.file;
     if (!file) throw new Errors(HttpCode.BAD_REQUEST, Message.SOMETHING_WENT_WRONG);
-   
+
     const newMember: MemberInput = req.body;
     newMember.memberImage = file?.path;
     newMember.memberType = MemberType.CAFE;
@@ -73,14 +68,9 @@ cafeController.processSignup = async (
   }
 };
 
-cafeController.processLogin = async (
-  req: AdminRequest,
-  res: Response
-) => {
+cafeController.processLogin = async (req: AdminRequest, res: Response) => {
   try {
     console.log("processLogin");
-  
-
 
     const input: LoginInput = req.body;
     const result = await memberService.processLogin(input);
@@ -137,10 +127,7 @@ cafeController.updateChosenUser = async (req: Request, res: Response) => {
   }
 };
 
-cafeController.checkAuthSession = async (
-  req: AdminRequest,
-  res: Response
-) => {
+cafeController.checkAuthSession = async (req: AdminRequest, res: Response) => {
   try {
     console.log("checkAuthSession");
     if (req.session?.member)

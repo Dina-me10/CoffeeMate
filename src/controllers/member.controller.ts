@@ -13,7 +13,7 @@ memberController.signup = async (req: Request, res: Response) => {
     console.log("signup");
     const input: MemberInput = req.body,
       result: Member = await memberService.signup(input);
-      //TODO Tokens
+    // TODO Tokens
 
     res.json({ member: result });
   } catch (err) {
@@ -28,7 +28,7 @@ memberController.login = async (req: Request, res: Response) => {
     console.log("login");
     const input: LoginInput = req.body,
       result = await memberService.login(input);
-      //TODO tokens
+    // TODO tokens
 
     res.json({ member: result });
   } catch (err) {

@@ -5,10 +5,10 @@ import ProductService from "../models/Product.service";
 import { ProductInput } from "../libs/types/product";
 import { AdminRequest } from "../libs/types/member";
 
-
 const productService = new ProductService();
 
 const productController: T = {};
+
 /** SPA */
 
 /** SSR */
@@ -18,8 +18,7 @@ productController.getAllProducts = async (req: Request, res: Response) => {
     console.log("getAllProducts");
     const data = await productService.getAllProducts();
     console.log("products:", data);
-   
-    res.render("products", { products: data});
+    res.render("products", { products: data });
   } catch (err) {
     console.log("Error, getAllProducts:", err);
     if (err instanceof Errors) res.status(err.code).json(err);
@@ -27,7 +26,10 @@ productController.getAllProducts = async (req: Request, res: Response) => {
   }
 };
 
-productController.createNewProduct = async (req: AdminRequest, res: Response) => {
+productController.createNewProduct = async (
+  req: AdminRequest,
+  res: Response
+) => {
   try {
     console.log("createNewProduct");
     console.log("req.body:", req.body);
@@ -42,8 +44,9 @@ productController.createNewProduct = async (req: AdminRequest, res: Response) =>
 
     await productService.createNewProduct(data);
 
-    res.send( `<script> alert("Sucessfull creation " ); window.location.replace('/admin/product/all') </script> `);
-
+    res.send(
+      `<script> alert("Sucessfull creation "); window.location.replace('/admin/product/all') </script>`
+    );
   } catch (err) {
     console.log("Error, createNewProduct:", err);
     const message =
@@ -54,14 +57,16 @@ productController.createNewProduct = async (req: AdminRequest, res: Response) =>
   }
 };
 
-
-productController.updateChosenProduct = async (req: Request, res: Response) => {
+productController.updateChosenProduct = async (
+  req: Request,
+  res: Response
+) => {
   try {
     console.log("updateChosenProduct");
-   const id = req.params.id as string;
+    const id = req.params.id as string;
     const result = await productService.updateChosenProduct(id, req.body);
 
-    res.status(HttpCode.OK).json({ data: result});
+    res.status(HttpCode.OK).json({ data: result });
   } catch (err) {
     console.log("Error, updateChosenProduct:", err);
     if (err instanceof Errors) res.status(err.code).json(err);

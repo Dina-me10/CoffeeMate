@@ -86,12 +86,12 @@ function previewFileHandler(input, order) {
   }
 }
 
-// "New Product" tugmasi — pastdagi formani ko'rsatadi / shu tomonga scroll qiladi
+
 $("#process-btn").on("click", function () {
   $(".dish-container")[0].scrollIntoView({ behavior: "smooth" });
 });
 
-// "Cancel" tugmasi — formani tozalaydi, lekin submit qilmaydi
+
 $("#cancel-btn").on("click", function (e) {
   e.preventDefault();
   $(".dish-container")[0].reset();
