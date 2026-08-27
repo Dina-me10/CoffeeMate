@@ -1,5 +1,6 @@
 import express from "express";
 import path from "path";
+import cors from "cors";
 import router from "./router";
 import routerAdmin from "./router-admin";
 import morgan from "morgan";
@@ -17,7 +18,14 @@ const store = new MongoDBStore({
 
 /** 1-ENTRANCE **/
 const app = express();
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL || "http://localhost:3000",
+    credentials: true,
+  })
+);
 app.use(express.static(path.join(__dirname, "public")));
+app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(morgan(MORGAN_FORMAT));
@@ -27,12 +35,12 @@ app.use(
   session({
     secret: String(process.env.SESSION_SECRET),
     cookie: {
-      maxAge: 1000 * 3600 * 6 // 6h
+      maxAge: 1000 * 3600 * 6, // 6h
     },
     store: store,
     resave: true,
     saveUninitialized: true,
-  })
+  }) as unknown as express.RequestHandler
 );
 
 app.use(function (req, res, next) {

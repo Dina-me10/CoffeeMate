@@ -52,3 +52,11 @@ export interface AdminRequest extends Request {
   file?: Express.Multer.File;
   files?: Express.Multer.File[];
 }
+
+/** SPA (customer-facing) authenticated request **/
+export interface MemberRequest extends Request {
+  member?: Member;
+  session: Session & { member: Member };
+  file?: Express.Multer.File;
+  files?: Express.Multer.File[];
+}

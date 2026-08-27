@@ -14,7 +14,7 @@ routerAdmin
   .get("/signup", cafeController.getSignup)
   .post(
     "/signup",
-    makeUploader("members").single("memberImage"),
+    makeUploader("members").single("memberImage") as unknown as express.RequestHandler,
     cafeController.processSignup
   );
 
@@ -30,7 +30,7 @@ routerAdmin.get(
 routerAdmin.post(
   "/product/create",
   cafeController.verifyCafe,
-  makeUploader("products").array("productImages", 5),
+  makeUploader("products").array("productImages", 5) as unknown as express.RequestHandler,
   productController.createNewProduct
 );
 routerAdmin.post(

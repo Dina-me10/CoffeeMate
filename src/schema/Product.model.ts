@@ -60,6 +60,11 @@ const productSchema = new Schema(
       type: Number,
       default: 0,
     },
+    productViewers: {
+      type: [Schema.Types.ObjectId],
+      ref: "Member",
+      default: [],
+    },
     productLikes: {
     type: Number,
     default: 0,

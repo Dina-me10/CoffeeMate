@@ -17,6 +17,7 @@ export interface Product {
   productDesc?: string;
   productImages: string[];
   productViews: number;
+  productViewers?: ObjectId[];
   productLikes: number;
 }
 
@@ -32,6 +33,14 @@ export interface ProductInput {
   productImages?: string[];
   productViews?: number;
   productLikes?: number;
+}
+
+export interface ProductInquiry {
+  order: string;
+  page: number;
+  limit: number;
+  productCollection?: ProductCollection;
+  search?: string;
 }
 
 export interface ProductUpdateInput {

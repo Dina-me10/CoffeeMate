@@ -3,4 +3,5 @@ dist
 
 .env
 
-uploads
+uploads.DS_Store
+uploads/
